@@ -16,6 +16,7 @@ import {
 } from "@/components/PixelArt";
 import PlayerAdd from "@/components/PlayerAdd";
 import { useAppearance } from "@/components/Settings";
+import SuggestedMatches from "@/components/SuggestedMatches";
 import { Empty, Modal, PlayerLink, SectionTitle, Skeleton, Tabs, fmtDay, signTone } from "@/components/ui";
 import { ACH_MAP, bestPairCmp, fmtRate, fmtSigned, SMALL_SAMPLE } from "@/lib/stats";
 
@@ -283,25 +284,30 @@ export default function Dashboard() {
           </Empty>
         </div>
       ) : (
-        <section>
-          <SectionTitle
-            pixelIcon="trophy"
-            extra={
-              <Link href="/leaderboard" className="text-sm font-bold text-accent-text hover:underline">
-                عرض الترتيب الكامل ←
-              </Link>
-            }
-          >
-            الترتيب
-          </SectionTitle>
-          {league.ranking.length === 0 ? (
-            <div className="card">
-              <Empty title="لا يوجد لاعبون في هذا الموسم" />
-            </div>
-          ) : (
-            <Leaderboard rows={league.ranking} limit={8} />
-          )}
-        </section>
+        <>
+          <section>
+            <SectionTitle
+              pixelIcon="trophy"
+              extra={
+                <Link href="/leaderboard" className="text-sm font-bold text-accent-text hover:underline">
+                  عرض الترتيب الكامل ←
+                </Link>
+              }
+            >
+              الترتيب
+            </SectionTitle>
+            {league.ranking.length === 0 ? (
+              <div className="card">
+                <Empty title="لا يوجد لاعبون في هذا الموسم" />
+              </div>
+            ) : (
+              <Leaderboard rows={league.ranking} limit={8} />
+            )}
+          </section>
+
+          {/* المباريات المقترحة 🎯 — directly below the standings table */}
+          <SuggestedMatches />
+        </>
       )}
 
       <section>
